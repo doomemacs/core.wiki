@@ -1,6 +1,6 @@
 > Getting Started
 
-+ [What is Doom?](/wiki)
++ [[Home]]
 + [Package management](Package-Management)
 + [Module Layout & Conventions](Modules)
 + [Customization](Customization)
