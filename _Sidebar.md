@@ -1,6 +1,0 @@
-+ [What is Doom?](/wiki)
-+ [Getting Started](Getting-Started)
-+ [Modules](Modules)
-+ [Customization](Customization)
-+ [Tips & Tricks](Tips-&-Tricks)
-+ [Frequently asked questions](FAQ)
