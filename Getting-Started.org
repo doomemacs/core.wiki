@@ -1,5 +1,3 @@
-#+TITLE: Getting Started
-
 - [[#install][Install]]
   - [[#emacs][Emacs]]
   - [[#doom][Doom]]

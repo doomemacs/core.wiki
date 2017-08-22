@@ -1,5 +1,3 @@
-#+TITLE: Frequently asked questions
-
 * Table of Contents :TOC:
 - [[#common-questions][Common Questions]]
   - [[#does-doom-work-on-windows][Does Doom work on Windows?]]

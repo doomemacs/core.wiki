@@ -1,5 +1,3 @@
-#+TITLE: Modules
-
 - [[#module-list][Module list]]
 - [[#the-structure-of-a-module][The structure of a module]]
   - [[#configel][config.el]]
