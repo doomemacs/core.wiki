@@ -5,37 +5,69 @@
   - [[#why-such-a-complicated-package-management-system][Why such a complicated package management system?]]
 - [[#troubleshooting][Troubleshooting]]
   - [[#whats-wrong-with-my-icons][What's wrong with my icons?]]
+  - [[#im-getting-certificate-validation-failed-errors][I'm getting "certificate validation failed" errors]]
 - [[#how-do-i][How do I...?]]
   - [[#remove-vimevil-for-a-more-vanilla-emacs-experience][Remove Vim/Evil for a more vanilla Emacs experience?]]
 
 * Common Questions
 ** Does Doom work on Windows?
-As a Linux/MacOS user, I have limited access to the Windows platform. Officially, Doom hasn't been tested nor designed for Windows, so your mileage will vary. [[https://www.reddit.com/r/emacs/comments/6bw35d/doom_an_emacsd_to_espouse_and_surpass_vim_in_any/dhtw32t/][Some have reported success]], however.
+As a Linux/MacOS user, I have limited access to the Windows platform.
+Officially, Doom hasn't been tested nor designed for Windows, so your mileage
+will vary. [[https://www.reddit.com/r/emacs/comments/6bw35d/doom_an_emacsd_to_espouse_and_surpass_vim_in_any/dhtw32t/][Some have reported success]], however.
 
-If you've got Doom working on Windows, let me know how you did it and what problems you faced. I'd be happy to include Windows support.
+If you've got Doom working on Windows, let me know how you did it and what
+problems you faced. I'd be happy to include Windows support.
 
 ** How does Doom compare to Spacemacs?
 To paraphrase a [[https://www.reddit.com/r/emacs/comments/6pa0oq/quickstart_tutorial_for_emacs_newbies_with_doom/dkp1bhd/][reddit answer]] to this question by [[https://github.com/gilbertw1][gilbertw1]]:
 
-+ *Doom is lighter than Spacemacs.* Expect faster startup times and a snappier config in general.
-+ *Doom is /much/ more opinionated than Spacemacs.* It is primarily the work of one developer, so you can expect a more curated and polished experienced from Doom, but at the cost of flexibility.
-+ *Doom is "thinner" than Spacemacs.* This means there's less between you and vanilla Emacs, thus you have less complexity to wrap your head around if you want to modify and customize Doom.
-+ *Doom lacks the sheer manpower available to Spacemacs.* Bugs stick around longer and documentation will be light.
-+ *Doom is not as beginner friendly as Spacemacs.* You can expect Spacemacs to work out of the box. Your mileage may vary with Doom, where bugs may creep in undetected from upstream (or plugins), my workflows may conflict with yours and things I haven't anticipated may go wrong.
++ *Doom is lighter than Spacemacs.* Expect faster startup times and a snappier
+  config in general.
++ *Doom is /much/ more opinionated than Spacemacs.* It is primarily the work of
+  one developer, so you can expect a more curated experienced from Doom, but at
+  the cost of flexibility.
++ *Doom is "thinner" than Spacemacs.* This means there's less between you and
+  vanilla Emacs, thus you have less complexity to wrap your head around if you
+  want to modify and customize Doom.
++ *Doom lacks the sheer manpower available to Spacemacs.* Bugs stick around
+  longer, documentation will be light and development is at the mercy of it's
+  maintainer's schedule.
++ *Doom is not as beginner friendly as Spacemacs.* You can expect Spacemacs to
+  work out of the box. Your mileage may vary with Doom, where bugs may creep in
+  undetected from upstream (or plugins), my workflows may conflict with yours
+  and things I haven't anticipated may go wrong.
 
 ** Why such a complicated package management system?
-1. Scriptability: I live in the command line. I want an externally scriptable interface for updating and installing Emacs packages.
-2. Flexibility: I want packages from sources other than ELPA (like github). Some plugins are out-of-date through official channels, have changed hands, have a superior fork, or simply aren't in any ELPA repo.
-3. Stability: I used Cask before this. It would error out with cyrptic errors depending on the version of Emacs I used and the alignment of the planets. No more.
-4. Performance: this system is lazy-loaded (more so if you byte-compile). Not having to initialize package.el or quelpa (and check that your packages are installed) every time you start up Emacs affords us precious seconds.
-5. Seperation of concerns: I want package management and configuration to be separate. It makes it easier to grok modules and their dependencies.
+1. Scriptability: I live in the command line. I want an externally scriptable
+   interface for updating and installing Emacs packages.
+2. Flexibility: I want packages from sources other than ELPA (like github). Some
+   plugins are out-of-date through official channels, have changed hands, have a
+   superior fork, or simply aren't in any ELPA repo.
+3. Stability: I used Cask before this. It would error out with cyrptic errors
+   depending on the version of Emacs I used and the alignment of the planets. No
+   more.
+4. Performance: this system is lazy-loaded (more so if you byte-compile). Not
+   having to initialize package.el or quelpa (and check that your packages are
+   installed) every time you start up Emacs affords us precious seconds.
+5. Seperation of concerns: I want package management and configuration to be
+   separate. It makes it easier to grok modules and their dependencies.
 6. Simplicity: no external dependencies (unless you count make).
 
 * Troubleshooting
 ** What's wrong with my icons?
-Many of Doom's UI modules use the =all-the-icons= plugin, which uses icon fonts to display icons. However, those icons must be installed for them to work properly, otherwise you'll get a bunch of squares and mismatched icons.
+Many of Doom's UI modules use the =all-the-icons= plugin, which uses special
+fonts to display icons. These fonts must be installed for them to work properly,
+otherwise you'll get a bunch of squares and mismatched icons.
 
-To do this, run ~M-x all-the-icons-install-fonts~.
+Run ~M-x all-the-icons-install-fonts~ to install them.
+
+** I'm getting "certificate validation failed" errors
+If you're a MacOS user, you need to install emacs with the ~--with-gnutls~
+option.
+
+Otherwise, you can try setting ~(setq gnutls-verify-error nil)~, but this
+disables TLS verification. Whether this is an acceptable compromise or not is up
+to you.
 
 * How do I...?
 ** Remove Vim/Evil for a more vanilla Emacs experience?
