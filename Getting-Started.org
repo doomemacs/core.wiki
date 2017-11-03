@@ -26,6 +26,13 @@ Doom requires Emacs 25.1 or above. There are a number of ways to install Emacs, 
   brew install emacs-plus
   brew linkapps emacs-plus
   #+END_SRC
+
+  Alternatively, you can use the =emacs= recipe:
+
+  #+BEGIN_SRC bash
+  brew install emacs --with-cocoa --with-gnutls
+  #+END_SRC
+
   MacOS users may want to enable the =:tools macos= module.
 + On Windows, you're on your own. Doom wasn't designed for nor tested on Windows. If you've had success getting it to work there, I'd be happy to hear about it!
 
