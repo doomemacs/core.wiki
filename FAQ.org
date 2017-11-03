@@ -39,7 +39,16 @@ To do this, run ~M-x all-the-icons-install-fonts~.
 
 * How do I...?
 ** Remove Vim/Evil for a more vanilla Emacs experience?
-Simply remove =:feature evil= from init.el, and run ~make~ to clean up any lingering dependencies and refresh your autoloads file.
+You must do three things:
 
-Evil-specific configuration and keybindings (defined with ~map!~) will be ignored without evil present (and stripped out when byte-compiling).
+1. Remove =:feature evil= from init.el,
+2. Run ~make~ to clean up lingering dependencies and refresh yuor autoloads
+   file.
+3. Assign a new ~doom-leader-key~ and ~doom-localleader-key~. By default, these
+   are bound to =SPC= and =SPC m=, which will break the space key in vanilla
+   Emacs.
+
+Note that evil-specific configuration and keybindings (defined with ~map!~) will
+be ignored without =feature/evil= present (and stripped out when
+byte-compiling).
 
