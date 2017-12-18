@@ -3,39 +3,43 @@
   - [[#does-doom-work-on-windows][Does Doom work on Windows?]]
   - [[#how-does-doom-compare-to-spacemacs][How does Doom compare to Spacemacs?]]
   - [[#why-such-a-complicated-package-management-system][Why such a complicated package management system?]]
+  - [[#how-do-i-start-customizing-doom][How do I start customizing Doom?]]
 - [[#troubleshooting][Troubleshooting]]
   - [[#whats-wrong-with-my-icons][What's wrong with my icons?]]
-  - [[#im-getting-certificate-validation-failed-errors][I'm getting "certificate validation failed" errors]]
+  - [[#im-getting-certificate-validation-failed-or-peculiar-error-messages][I'm getting "certificate validation failed" or "peculiar error" messages]]
 - [[#how-do-i][How do I...?]]
   - [[#remove-vimevil-for-a-more-vanilla-emacs-experience][Remove Vim/Evil for a more vanilla Emacs experience?]]
+  - [[#keep-my-customizations-in-version-control][Keep my customizations in version control?]]
 
 * Common Questions
 ** Does Doom work on Windows?
-As a Linux/MacOS user, I have limited access to the Windows platform.
-Officially, Doom hasn't been tested nor designed for Windows, so your mileage
-will vary. [[https://www.reddit.com/r/emacs/comments/6bw35d/doom_an_emacsd_to_espouse_and_surpass_vim_in_any/dhtw32t/][Some have reported success]], however.
+As a Linux/MacOS user, I have limited access to the Windows platform. Doom
+hasn't been tested nor designed for it, so your mileage will vary. [[https://www.reddit.com/r/emacs/comments/6bw35d/doom_an_emacsd_to_espouse_and_surpass_vim_in_any/dhtw32t/][Some have
+reported success]], however.
 
-If you've got Doom working on Windows, let me know how you did it and what
-problems you faced. I'd be happy to include Windows support.
+If you've got Doom working on Windows, let me know about it! I'd be happy to
+include Windows support.
 
 ** How does Doom compare to Spacemacs?
 To paraphrase a [[https://www.reddit.com/r/emacs/comments/6pa0oq/quickstart_tutorial_for_emacs_newbies_with_doom/dkp1bhd/][reddit answer]] to this question by [[https://github.com/gilbertw1][gilbertw1]]:
 
 + *Doom is lighter than Spacemacs.* Expect faster startup times and a snappier
-  config in general.
-+ *Doom is /much/ more opinionated than Spacemacs.* It is primarily the work of
-  one developer, so you can expect a more curated experienced from Doom, but at
-  the cost of flexibility.
-+ *Doom is "thinner" than Spacemacs.* This means there's less between you and
-  vanilla Emacs, thus you have less complexity to wrap your head around if you
-  want to modify and customize Doom.
+  experience.
++ *Doom is /much/ more opinionated than Spacemacs.* It is the work of one
+  developer, so you can expect a more curated experienced from Doom at the cost
+  of flexibility.
++ *Doom is a "thinner" than Spacemacs.* There's less between you and vanilla
+  Emacs, which means less complexity to wrap your head around if you want to
+  modify and customize Doom.
 + *Doom lacks the sheer manpower available to Spacemacs.* Bugs stick around
   longer, documentation will be light and development is at the mercy of it's
   maintainer's schedule.
-+ *Doom is not as beginner friendly as Spacemacs.* You can expect Spacemacs to
-  work out of the box. Your mileage may vary with Doom, where bugs may creep in
-  undetected from upstream (or plugins), my workflows may conflict with yours
-  and things I haven't anticipated may go wrong.
++ *Doom is not beginner friendly.* Spacemacs will work out of the box. Your
+  mileage may vary with Doom, where bugs may creep in undetected from upstream
+  (or plugins), my workflows may conflict with yours and things I haven't
+  anticipated may go wrong. To get the most out of Doom, it's expected that you
+  are familiar with its codebase and, at the very least, familiar with Emacs and
+  Emacs Lisp.
 
 ** Why such a complicated package management system?
 1. Scriptability: I live in the command line. I want an externally scriptable
@@ -48,10 +52,13 @@ To paraphrase a [[https://www.reddit.com/r/emacs/comments/6pa0oq/quickstart_tuto
    more.
 4. Performance: this system is lazy-loaded (more so if you byte-compile). Not
    having to initialize package.el or quelpa (and check that your packages are
-   installed) every time you start up Emacs affords us precious seconds.
+   installed) every time you start up or load a package speeds things up.
 5. Seperation of concerns: I want package management and configuration to be
    separate. It makes it easier to grok modules and their dependencies.
 6. Simplicity: no external dependencies (unless you count make).
+
+** How do I start customizing Doom?
+The [[Customization]] page will help you set up your private module.
 
 * Troubleshooting
 ** What's wrong with my icons?
@@ -61,13 +68,19 @@ otherwise you'll get a bunch of squares and mismatched icons.
 
 Run ~M-x all-the-icons-install-fonts~ to install them.
 
-** I'm getting "certificate validation failed" errors
+** I'm getting "certificate validation failed" or "peculiar error" messages
 If you're a MacOS user, you need to install emacs with the ~--with-gnutls~
 option.
 
 Otherwise, you can try setting ~(setq gnutls-verify-error nil)~, but this
 disables TLS verification. Whether this is an acceptable compromise or not is up
 to you.
+
+If you are receiving these issues while trying to run a ~make~ command, you can
+set the ~INSECURE~ environment variable. e.g. ~INSECURE=1 make install~.
+
+I've been unable to track down this issue, so these workarounds are your only
+option for now.
 
 * How do I...?
 ** Remove Vim/Evil for a more vanilla Emacs experience?
@@ -84,3 +97,8 @@ Note that evil-specific configuration and keybindings (defined with ~map!~) will
 be ignored without =feature/evil= present (and stripped out when
 byte-compiling).
 
+Unfortunately, since Doom was designed by a vimmer, for vimmers, I've put little
+consideration into a keybinding scheme for vanilla Emacs users.
+
+** Keep my customizations in version control?
+See the [[Customization#keep-my-customizations-in-version-control?][relevant section in the Customization page]].
