@@ -9,40 +9,52 @@
   - [[#macros][Macros]]
   - [[#commands][Commands]]
 
-Much of Doom's functionality is provided by its modules, which can be enabled (or disabled) by editing =~/.emacs.d/init.el=.
+Much of Doom's functionality is provided by its modules, which can be enabled
+(or disabled) by editing =~/.emacs.d/init.el=.
 
-+ ~def-package!~ is a thin wrapper around ~use-package~.
-+ Packages are deferred by default; add ~:demand t~ to their ~def-package!~ declaration to load them immediately.
-+ The =private/{user-login-name}= module is loaded automatically. It is redundant, but harmless to keep =:private {user-login-name}= in your public init.el.
-+ =private/{user-login-name}/init.el= is a special file that is automatically loaded after Doom core files, but before modules are loaded. Use it to configure DOOM.
+Modules are loaded with the ~def-package!~ macro, which is a thin wrapper around
+~use-package~, and takes all the same properties.
 
 * Module list
 These are the available module categories in their ideal load order:
 
-+ :feature :: Broad modules that bring essential functionality to Emacs as an IDE.
-+ :completion :: Swappable completion modules for quickly narrowing down candidate lists.
++ :feature :: Broad modules that bring essential functionality to Emacs as an
+              IDE.
++ :completion :: Swappable completion modules for quickly narrowing down
+                 candidate lists.
 + :ui :: Aesthetic modules that affect the Emacs interface or user experience.
-+ :tools :: Small modules that add specific, non-essential functionality to Emacs.
-+ :lang :: Modules that bring support for a language or group of languages to Emacs.
-+ :org :: Modules that affect and extend org-mode.
-+ :app :: Large, opinionated modules that transform Emacs' UI to serve a specific purpose; usually spawned in their own dedicated workspaces.
-+ :private :: Private modules that are untracked by version control (except for my personal one; use it as a reference).
++ :tools :: Small modules that add specific, non-essential functionality to
+            Emacs.
++ :lang :: Modules that bring support for a language or group of languages to
+           Emacs.
++ :app :: Large, opinionated modules that transform and take over Emacs to serve
+          a specific purpose; usually spawned in their own dedicated workspaces.
++ :private :: Modules that are untracked by version control (except for my
+              personal one; use it as a reference).
 
 * The structure of a module
-Modules are made up of five *optional* parts:
+Modules are made up of six parts, none of which are mandatory:
 
-+ config.el :: The heart of a module; loaded immediately when the module is activated.
-+ packages.el :: Tells DOOM what packages to install and where from. Isn't loaded until package management commands are used.
++ config.el :: The heart of a module; loaded immediately when the module is
+               activated.
++ init.el :: Loaded after Doom core is initialized, but before any modules are
+             activated.
++ packages.el :: Tells DOOM what packages to install and where from. Isn't
+                 loaded until package management commands are used.
 + autoload.el (or autoload/*.el) :: Lazily-loaded functions for that module.
 + +*.el :: Additional config files; not automatically loaded.
 + test/*.el :: unit tests for that module, if any.
 
 ** config.el
-Doom loads *config.el* immediately, and is the only file proactively loaded. Additional files must be explicitly loaded using ~load!~.
+Doom loads *config.el* immediately once a module is activated. Other files must
+be explicitly ~load!~'ed from inside this file.
 
-Code in this file may reasonably expect that dependencies (in =packages.el=) are installed and available, but shouldn't make assumptions about what modules are activated (use ~featurep!~ for this).
+Code in this file should expect that dependencies (in =packages.el=) are
+installed and available, but shouldn't make assumptions about what /modules/ are
+activated (use ~featurep!~ for this).
 
-Packages should be configured using ~after!~ or ~def-package!~ (a thin wrapper around ~use-package~).
+Packages should be configured using ~after!~ or ~def-package!~ (a thin wrapper
+around ~use-package~).
 
 #+BEGIN_SRC emacs-lisp
 ;; from modules/completion/company/config.el
@@ -57,10 +69,23 @@ Packages should be configured using ~after!~ or ~def-package!~ (a thin wrapper a
    [...])
 #+END_SRC
 
-+ *Packages are deferred by default.* Add ~:demand t~ to ~def-package!~ blocks to load them immediately.
-+ *def-package! is an use-package alias.* You can safely replace this with use-package if you want to copy a def-package! block to your own (non-Doom) config.
-+ Use ~featurep!~ to test DOOM module availability for conditional packages. e.g. ~(featurep! :feature evil)~
-+ Use ~set!~ to cross-configure modules safely. Use ~M-x doom/describe-setting~ to browse available settings. e.g. ~(set! :company-backend 'python-mode '(company-anaconda))~.
++ *def-package! is a thin wrapper around use-package.* You can safely replace
+  this with use-package if you want to copy a def-package! block to your own
+  (non-Doom) config.
++ Use ~featurep!~ to test DOOM module availability for conditional packages.
+  e.g. ~(featurep! :feature evil)~
++ ~featurep!~ can also be used to test for module flags; see the Module Flags
+  section below.
++ Use ~set!~ to cross-configure modules safely. Use ~M-x doom/describe-setting~
+  to browse available settings. e.g. ~(set! :company-backend 'python-mode
+  '(company-anaconda))~.
+
+** init.el
+Doom loads a module's *init.el* after Doom core is loaded, but before any
+modules are activated. This gives the module a chance to overwrite variables set
+in other modules via ~defvar~ or ~setq~.
+
+This is more important for private modules.
 
 ** packages.el
 Doom's package management system will read this file to get information on what packages a module requires and where to get them.
@@ -135,7 +160,7 @@ A module can test for flags with ~(featurep MODULE SUBMODULE &optional FLAG)~ or
   [...])
 
 ;; Or check another module's flag
-(when (featurep! :lang module3 flag)
+(when (featurep! :lang module3 flag2)
   [...])
 #+END_SRC
 
@@ -149,9 +174,10 @@ A module can test for flags with ~(featurep MODULE SUBMODULE &optional FLAG)~ or
 + ~(require! CATEGORY MODULE &optional RELOAD-P)~ :: Activates a module & loads its config.el, if it isn't already loaded.
 + ~(set! SETTING &rest ARGS)~ :: Safely cross-configure other modules. Use ~M-x doom/describe-setting~ to see what's available.
 
-** Commands
-+ ~doom/compile~ :: Forcibly byte-compiles all (or some) of your *.el files.
-+ ~doom/recompile~ :: Re-byte-compiles *.el files that have been previously compiled (if necessary).
-+ ~doom/clean-compiled~ :: Deletes all *.elc files.
+** Relevant Commands
 + ~doom/describe-module~ :: Jumps to a module's README.org.
-+ ~doom/reload-autoloads~ :: Reloads autoloading index by scanning module autoload files.
++ ~doom/describe-setting~ :: Shows a ~:set~ setting's documentation and where it is defined.
++ ~doom//byte-compile~ :: Byte-compiles all (or some) of your *.el files.
++ ~doom//byte-compile-core~ :: Byte-compiles Doom's core files.
++ ~doom//clean-byte-compiled-files~ :: Deletes all *.elc files.
++ ~doom//reload-autoloads~ :: Reloads autoloading index by scanning module autoload files.
