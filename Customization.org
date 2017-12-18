@@ -6,6 +6,7 @@
   - [[#reconfigure-packages][Reconfigure packages]]
   - [[#install-my-own-packages][Install my own packages]]
   - [[#customize-my-keybindings][Customize my keybindings]]
+  - [[#keep-my-customizations-in-version-control][Keep my customizations in version control?]]
 
 * Overview
 The canonical way to customize Doom is to create a private module for yourself
@@ -109,3 +110,17 @@ it is a convenience macro that acts as a wrapper around ~define-key~,
 
 You'll find a comprehensive example of ~map!~'s usage in
 =private/hlissner/+bindings.el=.
+
+** Keep my customizations in version control?
+Your settings are split between =~/.emacs.d/init.el= and your private module. So
+how do you keep the two version controlled?
+
+Move your ~doom!~ call to your private init.el!
+
+#+BEGIN_SRC emacs-lisp
+;; in ~/.emacs.d/init.el
+(doom! :private my-module)
+
+;; in ~/.emacs.d/modules/private/my-module/init.el
+(doom! ...)
+#+END_SRC
