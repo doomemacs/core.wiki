@@ -1,5 +1,6 @@
 * Table of Contents :TOC:
 - [[#overview][Overview]]
+- [[#anatomy-of-a-private-module][Anatomy of a private module]]
 - [[#how-to][How to]]
   - [[#load-your-private-module][Load your private module]]
   - [[#reconfigure-packages][Reconfigure packages]]
@@ -7,32 +8,41 @@
   - [[#customize-my-keybindings][Customize my keybindings]]
 
 * Overview
-The canonical way to customize Doom is to create a private module for yourself in =modules/private/{USERNAME}=. It is recommended that you keep it version controlled as its own repo, then clone it whenever you are deploying Doom.
+The canonical way to customize Doom is to create a private module for yourself
+in =~/.emacs.d/modules/private=. I suggest tracking it in its own repo, and
+deploying it when you deploy Doom.
+
+My own private module, =private/hlissner= is available as a reference. It is
+enabled by default in =init.example.el=, for you to try. It provides:
+
++ A keybinding scheme that takes after Spacemacs (i.e. =SPC= as the leader key
+  and =SPC m= as localleader).
++ A list of extra ex commands.
++ A library of highly customized snippets for a variety of languages (use
+  =+hlissner/install-snippets= to install them). These snippets are also
+  [[https://github.com/hlissner/emacs-snippets][available on github]].
 
 #+begin_quote
-If you have a different username across multiple computers, explicitly set ~user-login-name~ in =~/.emacs.d/init.el=, before =core/core.el= is loaded.
+*Do not delete or rename =private/hlissner=.* Doing so will cause merge
+conflicts when updating Doom from upstream.
 #+end_quote
 
-It is recommended you copy =private/hlissner=, which is included with Doom as a reference. It possesses:
-
-+ A keybinding scheme that loosely takes after Spacemacs' keybinding scheme (i.e. =SPC= as the leader key and =SPC m= as localleader).
-+ A list of extra ex commands.
-+ A library of highly customized snippets for a variety of languages (use =+hlissner/install-snippets= to install them). These snippets are also [[https://github.com/hlissner/emacs-snippets][available on github]].
-
-*Do not delete or rename =private/hlissner=.* Doing so can cause merge conflicts when updating Doom from upstream.
+* Anatomy of a private module
+A private module is like any other module. See the [[Modules]] page for details.
 
 * How to
 ** Load your private module
-If your private module is named after your username (~user-login-name~), you don't have to.
-
-~:private {USERNAME}~ is loaded automatically after all other modules. If this module has a =init.el= file, this file is loaded before any modules are loaded. This is your private init.el. Use this to overwrite variables and settings earlier.
-
-Keeping ~:private {USERNAME}~ in =~/.emacs.d/init.el= is unnecessary, but harmless.
+You will see ~:private hlissner~ at the end of the ~doom!~ block in
+=~/.emacs.d/init.el=. Replace ~hlissner~ with the name of your own module (the
+name of its directory), run ~make~ in the command line, and restart Emacs.
 
 ** Reconfigure packages
-If your configuration needs are simple, use ~add-hook!~ and ~after!~ to reconfigure packages:
+If your configuration needs are simple, use ~add-hook!~ and ~after!~ to
+reconfigure packages:
 
 #+BEGIN_SRC emacs-lisp
+(setq doom-font (font-spec :family "Fira Mono" :size 12))
+
 ;; Takes a feature symbol or a library name (string)
 (after! evil
   (setq evil-magic nil))
@@ -42,9 +52,12 @@ If your configuration needs are simple, use ~add-hook!~ and ~after!~ to reconfig
   (setq python-shell-interpreter "bpython"))
 #+END_SRC
 
-For more flexibility, use the ~def-package-hook!~ macro. It allows you to disable, append/prepend to and overwrite Doom's ~def-package!~ blocks. These are powered by ~use-package~'s inject-hooks under the hood.
+For more flexibility, use the ~def-package-hook!~ macro. It allows you to
+disable, append/prepend to and/or overwrite Doom's ~def-package!~ blocks. These
+are powered by ~use-package~'s inject-hooks under the hood.
 
-~def-package-hook!~ must be used before that package's ~def-package!~ block is executed (i.e. from =~/.emacs.d/init.el= or your private init.el).
+~def-package-hook!~ must be used before that package's ~def-package!~ block is
+executed (i.e. from your private init.el).
 
 #+BEGIN_SRC emacs-lisp
 ;; private/hlissner/init.el (example)
@@ -53,9 +66,8 @@ For more flexibility, use the ~def-package-hook!~ macro. It allows you to disabl
 ;; package)
 (def-package-hook! evil-goggles :disable)
 
-;; If a :pre-init / :pre-config hook returns nil, it overwrites that
-;; package's original :init / :config block. Exploit this to overwrite
-;; Doom's config.
+;; If a :pre-init / :pre-config hook returns nil, it overwrites that package's
+;; original :init / :config block. Exploit this to overwrite Doom's config.
 (def-package-hook! doom-themes
   :pre-config
   (setq doom-neotree-file-icons t)
@@ -71,7 +83,9 @@ For more flexibility, use the ~def-package-hook!~ macro. It allows you to disabl
 #+END_SRC
 
 ** Install my own packages
-Your private module is like any other module. It may possess a packages.el file, which -- with the advantage of being loaded last -- may be used not only to install your own packages, but overwrite past ~package!~ declarations.
+Your private module is like any other module. It may possess a packages.el file,
+which -- if loaded last in your ~doom!~ block -- may be used not only to install
+your own packages, but overwrite past ~package!~ declarations.
 
 #+BEGIN_SRC emacs-lisp
 ;; private/hlissner/packages.el (example)
@@ -89,6 +103,9 @@ For insight into the structure and workings of modules, have a look at [[Modules
 #+end_quote
 
 ** Customize my keybindings
-Do this in your private module's =config.el=. The ~map!~ macro is recommended; it is a convenience macro that acts as a wrapper around ~define-key~, ~global-set-key~, ~local-set-key~ and ~evil-define-key~.
+Do this in your private module's =config.el=. The ~map!~ macro is recommended;
+it is a convenience macro that acts as a wrapper around ~define-key~,
+~global-set-key~, ~local-set-key~ and ~evil-define-key~.
 
-You'll find a comprehensive example of ~map!~'s usage in =private/hlissner/+bindings.el=.
+You'll find a comprehensive example of ~map!~'s usage in
+=private/hlissner/+bindings.el=.
