@@ -109,7 +109,7 @@ the more effective techniques:
 
   + Where possible, ~load-path~ is let-bound to a smaller subset of itself. For example, [[https://github.com/hlissner/doom-emacs/blob/develop/core/core-packages.el#L136][in the doom-initialize function]].
   + Module files are loaded with Doom's ~load!~ macro, which does simple string
-    concatenation (and file checking) to build a absolute path. If
+    concatenation (and file checking) to build an absolute path. If
     byte-compiled, you also avoid that too. Altogether avoiding the ~load-path~
     lookup.
 
