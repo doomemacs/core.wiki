@@ -67,7 +67,7 @@ important to me. Doom employs a number of techniques to make Emacs startup as
 zippy as can be, a lot of it is premature optimization. Here, I will describe
 the more effective techniques:
 
-+ *Avoid garbage collection during startup.* The GC eats up quite a bit of time,
++ Avoid garbage collection during startup. The GC eats up quite a bit of time,
   easily doubling startup time. The trick is to turn up the memory threshold to
   prevent it from running:
 
@@ -87,8 +87,8 @@ the more effective techniques:
   startup!* A large gc-cons-threshold will cause freezing and stuttering during
   long-term interactive use.
 
-+ *Like we did with the garbage collector, unset ~file-name-handler-alist~ too
-  (temporarily).* Every file opened and loaded by Emacs will run through this
++ Like we did with the garbage collector, unset ~file-name-handler-alist~ too
+  (temporarily). Every file opened and loaded by Emacs will run through this
   list to check for a proper handler for the file, but during startup, it won't
   need any of them. Doom doesn't, at least.
 
@@ -102,7 +102,7 @@ the more effective techniques:
     (setq file-name-handler-alist doom--file-name-handler-alist))
   #+END_SRC
 
-+ *Cut down on ~load-path~ lookups.* Each ~load~ and ~require~ (without an
++ Cut down on ~load-path~ lookups. Each ~load~ and ~require~ (without an
   absolute path) costs an O(n) lookup on ~load-path~. My Doom config has over
   260 entries in its load-path, so that's a worst case of n=260 on every lookup.
 
@@ -114,7 +114,7 @@ the more effective techniques:
     byte-compiled, you also avoid that too. Altogether avoiding the ~load-path~
     lookup.
 
-+ *Package.el initialization is expensive, so disable it!* package.el is sneaky
++ Package.el initialization is expensive, so disable it! package.el is sneaky
   though, it will initialize itself if you're not careful. *Not on my watch,
   criminal scum!*
 
@@ -132,7 +132,7 @@ the more effective techniques:
   + Your ~load-path~ will be empty, so you have to populate it manually. [[https://github.com/hlissner/doom-emacs/blob/develop/core/core-packages.el#L162][Doom
     does this in ~doom-initialize-load-path~]].
 
-+ *Lazy load /everything/.* This is a well known technique. ~use-package~ helps
++ Lazy load /everything/. This is a well known technique. ~use-package~ helps
   you defer packages, and Doom defers as many as possible. It also goes the
   extra mile to lazy-load packages that are /very/ difficult to lazy-load, like
   Company or Helm.
@@ -144,7 +144,7 @@ the more effective techniques:
 
   Note: ~def-package!~ is simply a thin wrapper around ~use-package~.
 
-+ *Exploit byte-compilation!* Many expensive things are cached (or cut out
++ Exploit byte-compilation! Many expensive things are cached (or cut out
   altogether) at compile time with the help of Emacs' ~eval-when-compile~ macro,
   which replaces a bunch of forms with its result in the byte-compiled result.
 
@@ -161,11 +161,11 @@ the more effective techniques:
   can also byte-compile the /entire/ config with ~make compile~, but this takes
   much longer and yields significantly diminished returns.
 
-+ *Use [[https://www.gnu.org/software/emacs/manual/html_node/elisp/Lexical-Binding.html][lexical-binding]] everywhere.* Add ~;; -*- lexical-binding: t; -*-~ to the
++ Use [[https://www.gnu.org/software/emacs/manual/html_node/elisp/Lexical-Binding.html][lexical-binding]] everywhere. Add ~;; -*- lexical-binding: t; -*-~ to the
   top of your elisp files. This can break code if you've written it to depend on
   dynamic variables, but I've written Doom not to.
 
-+ *Avoid lambdas, if you can.* Prefer ~cl-loop~ and ~dolist~ over ~mapc~ or
++ Avoid lambdas, if you can. Prefer ~cl-loop~ and ~dolist~ over ~mapc~ or
   ~mapcar~. Lambdas add a little overhead each time they're executed in loops
   (and the byte-compiler has trouble inlining them; especially when
   lexical-binding is on!). This is /definitely/ premature optimization :P
