@@ -175,9 +175,8 @@ the more effective techniques:
 That's not everything, but those are the most important. Here are two articles
 that may shed some light on these decisions.
 
-+ "How to Write Fast(er) Emacs Lisp." http://nullprogram.com/blog/2017/01/30/
-+ "Some Performance Advantages of Lexical Scope."
-  http://nullprogram.com/blog/2016/12/22/
++ [[http://nullprogram.com/blog/2017/01/30/]["How to Write Fast(er) Emacs Lisp."]]
++ [[http://nullprogram.com/blog/2016/12/22/]["Some Performance Advantages of Lexical Scope."]]
 
 * Troubleshooting
 ** What's wrong with my icons?
