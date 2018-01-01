@@ -4,6 +4,7 @@
   - [[#how-does-doom-compare-to-spacemacs][How does Doom compare to Spacemacs?]]
   - [[#why-such-a-complicated-package-management-system][Why such a complicated package management system?]]
   - [[#how-do-i-start-customizing-doom][How do I start customizing Doom?]]
+  - [[#how-is-dooms-startup-so-fast][How is Doom's startup so fast?]]
 - [[#troubleshooting][Troubleshooting]]
   - [[#whats-wrong-with-my-icons][What's wrong with my icons?]]
   - [[#im-getting-certificate-validation-failed-or-peculiar-error-messages][I'm getting "certificate validation failed" or "peculiar error" messages]]
@@ -59,6 +60,124 @@ To paraphrase a [[https://www.reddit.com/r/emacs/comments/6pa0oq/quickstart_tuto
 
 ** How do I start customizing Doom?
 The [[Customization]] page will help you set up your private module.
+
+** How is Doom's startup so fast?
+I frequently restart Emacs and I don't use the daemon, so startup times are
+important to me. Doom employs a number of techniques to make Emacs startup as
+zippy as can be, a lot of it is premature optimization. Here, I will describe
+the more effective techniques:
+
++ *Avoid garbage collection during startup.* The GC eats up quite a bit of time,
+  easily doubling startup time. The trick is to turn up the memory threshold to
+  prevent it from running:
+
+  #+BEGIN_SRC emacs-lisp
+  (setq gc-cons-threshold 402653184
+        gc-cons-percentage 0.6)
+
+  ;; ... your whole emacs config here ...
+
+  ;; I use a hook instead of let-binding these two variables around the config
+  ;; to ensure the gc is suppressed for as long as possible. There are still
+  ;; init hooks to run, and I'd like them to benefit from the lack of GC too!
+  (add-hook! 'emacs-startup-hook
+    (setq gc-cons-threshold 16777216
+          gc-cons-percentage 0.1))
+  #+END_SRC
+
+  *Don't forget to reset these variables to some reasonable default after
+  startup!* A large gc-cons-threshold will cause freezing and stuttering during
+  long-term interactive use.
+
++ *Like we did with the garbage collector, unset ~file-name-handler-alist~ too
+  (temporarily).* Every file opened and loaded by Emacs will run through this
+  list to check for a proper handler for the file, but during startup, it won't
+  need any of them. Doom doesn't, at least.
+
+  #+BEGIN_SRC emacs-lisp
+  (defvar doom--file-name-handler-alist file-name-handler-alist)
+  (setq file-name-handler-alist nil)
+
+  ;; ... your whole emacs config here ...
+
+  (add-hook! 'emacs-startup-hook
+    (setq file-name-handler-alist doom--file-name-handler-alist))
+  #+END_SRC
+
++ *Cut down on ~load-path~ lookups.* Each ~load~ and ~require~ (without an
+  absolute path) costs an O(n) lookup on ~load-path~. My Doom config has over
+  260 entries in its load-path, so that's a worst case of n=260 on every lookup.
+
+  There is little you can do about this, at large, but Doom tries.
+
+  + Where possible, ~load-path~ is let-bound to a smaller subset of itself. For example, [[https://github.com/hlissner/doom-emacs/blob/develop/core/core-packages.el#L136][in the doom-initialize function]].
+  + Module files are loaded with Doom's ~load!~ macro, which does simple string
+    concatenation (and file checking) to build a absolute path. If
+    byte-compiled, you also avoid that too. Altogether avoiding the ~load-path~
+    lookup.
+
++ *Package.el initialization is expensive, so disable it!* package.el is sneaky
+  though, it will initialize itself if you're not careful. *Not on my watch,
+  criminal scum!*
+
+  #+BEGIN_SRC emacs-lisp
+  (setq package-enable-at-startup nil ; don't auto-initialize!
+        ;; don't add that `custom-set-variables' block to my initl!
+        package--init-file-ensured t)
+  #+END_SRC
+
+  Be warned! Without package.el initialization, you mainly lose two things:
+
+  + Emacs won't load your packages' autoloads files. This may be distastrous to
+    some especially silly geese, but not to Doom. Doom defines its own with
+    ~use-package~.
+  + Your ~load-path~ will be empty, so you have to populate it manually. [[https://github.com/hlissner/doom-emacs/blob/develop/core/core-packages.el#L162][Doom
+    does this in ~doom-initialize-load-path~]].
+
++ *Lazy load /everything/.* This is a well known technique. ~use-package~ helps
+  you defer packages, and Doom defers as many as possible. It also goes the
+  extra mile to lazy-load packages that are /very/ difficult to lazy-load, like
+  Company or Helm.
+
+  #+BEGIN_SRC emacs-lisp
+  (def-package! smart-forward
+    :commands (smart-up smart-down smart-backward smart-forward))
+  #+END_SRC
+
+  Note: ~def-package!~ is simply a thin wrapper around ~use-package~.
+
++ *Exploit byte-compilation!* Many expensive things are cached (or cut out
+  altogether) at compile time with the help of Emacs' ~eval-when-compile~ macro,
+  which replaces a bunch of forms with its result in the byte-compiled result.
+
+  Some good candidates for caching (or omitting) are the ~load-path~, package
+  checks (Doom does this for core packages), ~exec-path~ (~exec-path-from-shell~
+  is expensive, but a necessity for MacOS users), and so on.
+
+  #+BEGIN_SRC emacs-lisp
+  (setq load-path (eval-when-compile (doom-initialize t)
+                                     (doom-initialize-load-path t))
+  #+END_SRC
+
+  Running ~make compile-core~ buys me a \~40% improvement in startup times. You
+  can also byte-compile the /entire/ config with ~make compile~, but this takes
+  much longer and yields significantly diminished returns.
+
++ *Use [[https://www.gnu.org/software/emacs/manual/html_node/elisp/Lexical-Binding.html][lexical-binding]] everywhere.* Add ~;; -*- lexical-binding: t; -*-~ to the
+  top of your elisp files. This can break code if you've written it to depend on
+  dynamic variables, but I've written Doom not to.
+
++ *Avoid lambdas, if you can.* Prefer ~cl-loop~ and ~dolist~ over ~mapc~ or
+  ~mapcar~. Lambdas add a little overhead each time they're executed in loops
+  (and the byte-compiler has trouble inlining them; especially when
+  lexical-binding is on!). This is /definitely/ premature optimization :P
+
+That's not everything, but those are the most important. Here are two articles
+that may shed some light on these decisions.
+
++ "How to Write Fast(er) Emacs Lisp." http://nullprogram.com/blog/2017/01/30/
++ "Some Performance Advantages of Lexical Scope."
+  http://nullprogram.com/blog/2016/12/22/
 
 * Troubleshooting
 ** What's wrong with my icons?
