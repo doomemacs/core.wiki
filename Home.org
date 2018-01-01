@@ -1,22 +1,40 @@
-Welcome to the Doom Emacs wiki!
-
-This is Doom's primary source of documentation and advice.
+Welcome to the Doom Emacs wiki! Doom's primary source of documentation and
+advice.
 
 - [[#what-is-doom-emacs][What is Doom Emacs?]]
 - [[#table-of-contents][Table of Contents]]
 
 * What is Doom Emacs?
-Doom is a configuration for GNU Emacs written by a stubborn, shell-dwelling, and melodramatic ex-vimmer. It wasn't originally intended for public use, but can be considered a hacker's starter kit.
+Doom is a configuration for GNU Emacs written by a stubborn, shell-dwelling, and
+melodramatic ex-vimmer. Its priorities are performance, aesthetics and hacker
+friendliness.
 
 Its objectives are:
 
-+ *Be fast.* Expensive operations and features should be lazy-loaded, cached and/or manually activated.
-+ *Be readable.* End-user configuration should be syntactically sweet (and concise), while internal logic should be simple and explicit.
-+ *Be pretty.* I spend a lot of time in Emacs. The least it could do is be easy on the eyes.
++ *Be fast.* Lazy-load everything, cache everything else. I restart frequently,
+  so startup speed is important to me. Where possible, Doom exploits
+  byte-compilation.
++ *Be fabulous.* I spend a lot of time in Emacs. The least it could do is be
+  easy on the eyes.
++ *Be hacker friendly.* Doom is intended for neckbearded lunatics with blue
+  belts in command-line-fu, Elisp and git. If you aren't comfortable using or
+  learning any of these tools, Doom may not be for you.
+
+Its design philosophies are:
+
++ *Avoid dependencies that have built-in alternatives.* No s.el, f.el and
+  dash.el when cl-lib, seq and subr/subr-x will do.
++ *Have a command-line interface.* I live in the shell. I want everything to be
+  scriptable, and I'm no fan of package.el's interactive interface.
 
 * Table of Contents
-+ [[Getting Started]]. Everything you need to know about getting Emacs and Doom set up and running. Includes tips on post-installation maintenance and updating Doom later down the line.
++ [[Getting Started]]. Everything you need to know about getting Emacs and Doom set
+  up and running. Includes tips on post-installation maintenance and updating
+  Doom later down the line.
 + [[Modules]]. Learn how modules are structured and the conventions involved.
-+ [[Customization]]. A guide to customizing Doom for your own purposes and minimizing friction when updating Doom.
-+ [[Tips & Tricks]]. Offers insight into making the most of Doom, including a tour of my workflows, keybinding scheme, and day-to-day tricks.
-+ [[FAQ][Frequently asked questions]]. Answers for common questions about Doom or Emacs in general.
++ [[Customization]]. A guide to customizing Doom for your own purposes and
+  minimizing friction when updating Doom.
++ [[Tips & Tricks]]. Offers insight into making the most of Doom, including a tour
+  of my workflows, keybinding scheme, and day-to-day tricks.
++ [[FAQ][Frequently asked questions]]. Answers for common questions about Doom or Emacs
+  in general.
