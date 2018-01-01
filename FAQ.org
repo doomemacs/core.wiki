@@ -77,9 +77,7 @@ the more effective techniques:
 
   ;; ... your whole emacs config here ...
 
-  ;; I use a hook instead of let-binding these two variables around the config
-  ;; to ensure the gc is suppressed for as long as possible. There are still
-  ;; init hooks to run, and I'd like them to benefit from the lack of GC too!
+  ;; Then reset it as late as possible; these are the reasonable defaults I use.
   (add-hook! 'emacs-startup-hook
     (setq gc-cons-threshold 16777216
           gc-cons-percentage 0.1))
