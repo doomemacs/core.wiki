@@ -26,21 +26,20 @@ To paraphrase a [[https://www.reddit.com/r/emacs/comments/6pa0oq/quickstart_tuto
 
 + *Doom is lighter than Spacemacs.* Expect faster startup times and a snappier
   experience.
-+ *Doom is /much/ more opinionated than Spacemacs.* It is the work of one
-  developer, so you can expect a more curated experienced from Doom at the cost
-  of flexibility.
-+ *Doom is a "thinner" than Spacemacs.* There's less between you and vanilla
-  Emacs, which means less complexity to wrap your head around if you want to
-  modify and customize Doom.
++ *Doom is much more opinionated than Spacemacs.* It is the work of one
+  developer, and it is catered to his eccentric taste. You can expect a more
+  curated experience from Doom at the cost of flexibility.
++ *Doom is thinner than Spacemacs.* There's less between you and vanilla Emacs,
+  which means less complexity to wrap your head around if you want to modify and
+  customize Doom.
 + *Doom lacks the sheer manpower available to Spacemacs.* Bugs stick around
-  longer, documentation will be light and development is at the mercy of it's
+  longer, documentation stays light and development is at the mercy of it's
   maintainer's schedule.
-+ *Doom is not beginner friendly.* Spacemacs will work out of the box. Your
-  mileage may vary with Doom, where bugs may creep in undetected from upstream
-  (or plugins), my workflows may conflict with yours and things I haven't
-  anticipated may go wrong. To get the most out of Doom, it's expected that you
-  are familiar with its codebase and, at the very least, familiar with Emacs and
-  Emacs Lisp.
++ *Doom is not beginner friendly.* Spacemacs works out of the box. Your mileage
+  may vary with Doom, where bugs may creep in undetected from upstream (or
+  plugins), my workflows may conflict with yours and things I haven't
+  anticipated may go wrong. To get the most out of Doom, you should be
+  comfortable with Emacs Lisp, git and the command line.
 
 ** Why such a complicated package management system?
 1. Scriptability: I live in the command line. I want an externally scriptable
