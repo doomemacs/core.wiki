@@ -7,14 +7,16 @@
   - [[#doom-1][Doom]]
 
 * Install
-Getting Doom set up is a matter of installing Emacs 25.1+, Doom, its plugins and any additional dependencies for the modules you have enabled.
+To use Doom you need Emacs 25.1+, Doom itself, its plugins and any dependencies
+for modules you want enabled.
 
 ** Emacs
-Doom requires Emacs 25.1 or above. There are a number of ways to install Emacs, depending on your OS:
+Doom requires Emacs 25.1 or above. There are many ways to install Emacs,
+depending on your OS:
 
-+ On Linux, Emacs should be available through your distro's package manager:
-  + Arch Linux: ~pacman -S emacs~
-  + Ubuntu: only 24.4 is in repos, therefore:
++ On Linux, Emacs ought to be available through your distro's package manager:
+  + Arch Linux: ~pacman -S emacs~ or ~pacaur -S emacs-git~
+  + Ubuntu:
     #+BEGIN_SRC bash
     sudo add-apt-repository ppa:kelleyk/emacs
     sudo apt-get update
@@ -33,8 +35,13 @@ Doom requires Emacs 25.1 or above. There are a number of ways to install Emacs, 
   brew install emacs --with-cocoa --with-gnutls
   #+END_SRC
 
-  MacOS users may want to enable the =:tools macos= module.
-+ On Windows, you're on your own. Doom wasn't designed for nor tested on Windows. If you've had success getting it to work there, I'd be happy to hear about it!
+  #+begin_quote
+  MacOS users should look at the =:tools macos= module, which offers commands
+  for opening files/folders in Finder, or sending them to common MacOS apps,
+  like LaunchBar and/or Transmit.
+  #+end_quote
++ On Windows, you're on your own. Doom wasn't designed for nor tested on
+  Windows.
 
 Alternatively, [[https://www.gnu.org/software/emacs/manual/html_node/efaq/Installing-Emacs.html][build Emacs from source]].
 
@@ -43,62 +50,80 @@ The bare minimum you need to get Doom going is:
 
 #+BEGIN_SRC bash
 git clone https://github.com/hlissner/.emacs.d ~/.emacs.d
-cp ~/.emacs.d/init.example.el ~/.emacs.d/init.el
-#+END_SRC
-
-Edit ~init.el~ and comment out modules that you don't need to speed up the installation process. Then install all of Doom's Emacs plugins with:
-
-#+BEGIN_SRC bash
+cd ~/.emacs.d
+cp init.example.el init.el
 make install
 #+END_SRC
 
+You can speed up the installation process by commenting out modules you don't
+need in ~init.el~.
+
 *** Post-installation tips
-+ If you use GUI Emacs you'll need all-the-icons' icon fonts installed. Do this with ~M-x all-the-icons-install-fonts~, otherwise you'll end up with odd unicode symbols all over the place.
++ GUI Emacs users will need all-the-icons' icon fonts installed, otherwise
+  you'll end up with mismatched/odd unicode symbols lying around. Do this with
+  ~M-x all-the-icons-install-fonts~.
 + Run ~make~ whenever you:
-  + Modify =~/.emacs.d/init.el=.
+  + Modify the ~doom!~ block in =~/.emacs.d/init.el=.
   + Modify any module's packages.el file.
   + Modify any module's autoload files.
-  + You update Doom from upstream.
-+ Once your config is how you like it, consider byte-compiling it. This boosts startup times and will make Emacs feel snappier in general:
+  + Update Doom from upstream.
++ Update your plugins anytime with ~make update~.
++ Once your config is how you like it, consider byte-compiling it. This boosts
+  startup times and will make Emacs feel snappier in general:
 
   #+BEGIN_SRC bash
-  make compile      # compiles everything; may take a while
+  make compile-core # (recommended) only compiles init.el & core files
   # or
-  make compile:core # faster alternative; only compiles init.el & core files
+  make compile      # compiles everything; may take a while
   #+END_SRC
 
-  *IMPORTANT:* Once byte-compiled, changes to the config won't take effect until you recompile (~make recompile~) or get rid of byte-compilation entirely (~make clean~), then restart Emacs.
+  Compiling everything yields significantly diminished returns, and may not be
+  worth the time it takes to do, but if you're confident you won't be tweaking
+  your config anytime soon, be my guest!
+
+#+begin_quote
+*IMPORTANT:* Once byte-compiled, changes to your config won't take effect until
+you recompile (~make recompile~) or get rid of byte-compilation entirely (~make
+clean~), then restart Emacs.
+#+end_quote
 
 ** Extra dependencies
-Many of Doom's modules have additional dependencies that allow certain features (like auto-completion or syntax checking) to work. Doom should work without them, but will be crippled.
+Doom's modules may have dependencies that are needed for certain features to
+work (like auto-completion or syntax checking). Doom should work without them,
+but will be crippled (you will receive warnings).
 
-All but the simplest modules should have a README.org file that covers extra setup in detail, if any. Use ~M-x doom/describe-module~ to quickly jump to them.
+All but the simplest modules should have a README.org file that cover extra
+setup in detail, if any. Use ~M-x doom/describe-module~ to quickly jump to them.
 
 * Update
-From time to time you should update Doom and its packages. Doom is constantly worked on.
+From time to time you should update Doom and its packages. Doom is constantly
+worked on.
 
 ** Packages
-Run ~make update~ to update your plugins. If you'd like to skip the confirmation prompt (e.g. for integration into shell scripts), use ~YES=1 make update~.
+Run ~make update~ to update your plugins. If you'd like to skip the confirmation
+prompt (e.g. for integration into shell scripts), use ~YES=1 make update~.
 
 ** Doom
-Updating Doom from upstream is straight-forward, assuming you haven't made any changes to core Doom files. Simply pull from upstream (assuming you've cloned directly from =hlissner/.emacs.d=):
+Updating Doom from upstream is straight-forward, assuming you haven't made any
+changes to core Doom files. Simply pull from upstream.
 
 #+BEGIN_SRC bash
+# If you cloned directly from hlissner/doom-emacs
 git pull origin master
-#+END_SRC
 
-Alternatively, if you've forked hlissner/.emacs.d, add the upstream repo as a remote, then pull from it:
-
-#+BEGIN_SRC bash
-git remote add upstream https://github.com/hlissner/.emacs.d
+# If you cloned from a fork of doom-emacs
+git remote add upstream https://github.com/hlissner/doom-emacs
 git pull upstream master
 #+END_SRC
 
-Or pull upstream to a separate branch, and cherry-pick the commits you want:
+This is the easiest and recommended approach.
+
+Alternatively, you can pull upstream to a separate branch and only cherry-pick
+the commits you want:
 
 #+BEGIN_SRC bash
 git checkout -b upstream master
-git pull https://github.com/hlissner/.emacs.d
+git pull https://github.com/hlissner/doom-emacs
 git checkout master
 git cherry-pick [COMMIT-IDS]
 #+END_SRC
