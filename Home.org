@@ -12,20 +12,12 @@ friendliness.
 Its objectives are:
 
 + *Be fast.* Lazy-load everything, cache everything else. I restart frequently,
-  so startup speed is important to me. Where possible, Doom exploits
-  byte-compilation.
+  so startup speed is important to me.
 + *Be fabulous.* I spend a lot of time in Emacs. The least it could do is be
   easy on the eyes.
 + *Be hacker friendly.* Doom is intended for neckbearded lunatics with blue
   belts in command-line-fu, Elisp and git. If you aren't comfortable using or
   learning any of these tools, Doom may not be for you.
-
-Its design philosophies are:
-
-+ *Avoid dependencies that have built-in alternatives.* No s.el, f.el and
-  dash.el when cl-lib, seq and subr/subr-x will do.
-+ *Have a command-line interface.* I live in the shell. I want everything to be
-  scriptable, and I'm no fan of package.el's interactive interface.
 
 * Table of Contents
 + [[Getting Started]]. Everything you need to know about getting Emacs and Doom set
