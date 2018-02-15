@@ -1,3 +1,5 @@
+> Warning: if you are on the `develop` branch the wiki is outdated.
+
 Welcome to the Doom Emacs wiki! Doom's primary source of documentation and
 advice.
 
