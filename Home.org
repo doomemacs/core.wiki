@@ -1,5 +1,5 @@
 #+BEGIN_QUOTE
-*Warning:* if you are on the `develop` branch the wiki is outdated.
+*Warning:* if you are on the ~develop~ branch the wiki is outdated.
 #+END_QUOTE
 
 Welcome to the Doom Emacs wiki! Doom's primary source of documentation and
