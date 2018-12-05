@@ -13,7 +13,7 @@ Much of Doom's functionality is provided by its modules, which can be enabled
 (or disabled) by editing =~/.emacs.d/init.el=.
 
 Modules are loaded with the ~def-package!~ macro, which is a thin wrapper around
-~use-package~, and takes all the same properties.
+~use-package~ and takes all the same properties.
 
 * Module list
 These are the available module categories in their ideal load order:
@@ -29,8 +29,6 @@ These are the available module categories in their ideal load order:
            Emacs.
 + :app :: Large, opinionated modules that transform and take over Emacs to serve
           a specific purpose; usually spawned in their own dedicated workspaces.
-+ :private :: Modules that are untracked by version control (except for my
-              personal one; use it as a reference).
 
 * The structure of a module
 Modules are made up of six parts, none of which are mandatory:
@@ -76,9 +74,6 @@ around ~use-package~).
   e.g. ~(featurep! :feature evil)~
 + ~featurep!~ can also be used to test for module flags; see the Module Flags
   section below.
-+ Use ~set!~ to cross-configure modules safely. Use ~M-x doom/describe-setting~
-  to browse available settings. e.g. ~(set! :company-backend 'python-mode
-  '(company-anaconda))~.
 
 ** init.el
 Doom loads a module's *init.el* after Doom core is loaded, but before any
@@ -98,7 +93,7 @@ Packages are declared with the ~package!~ macro, e.g.
 ;; from modules/lang/org/packages.el
 (package! org-bullets)
 
-;; from modules/tools/rotate-text/packages.el
+;; from modules/editor/rotate-text/packages.el
 (package! rotate-text :recipe (:fetcher github :repo "debug-ito/rotate-text.el"))
 #+END_SRC
 
@@ -110,7 +105,7 @@ The dependencies of another module can loaded with ~depends-on!~, which essentia
 #+END_SRC
 
 ** autoload.el OR autoload/*.el
-Functions in these files are lazily loaded. ~doom/reload-autoloads~ will scan these and produce an =autoloads.el= file, which tells Emacs where to find these functions.
+Functions in these files are lazily loaded. ~doom/reload~ will scan these and produce an =autoloads.el= file, which tells Emacs where to find these functions (but it is better that you use ~doom refresh` on the command-line instead).
 
 For example:
 
@@ -131,14 +126,18 @@ For example:
 Autoload files named ~evil*.el~ are given special treatment: they will be ignored if =:feature evil= isn't loaded.
 
 ** Additional files
-Extra elisp files are prefixed with a =+=, e.g.
-=modules/feature/version-control/+git.el=.
+Extra elisp files are prefixed with a =+= by convention, in Doom 
+modules. e.g. =modules/feature/version-control/+git.el=.
 
-These are /not/ loaded automatically. Use ~load!~ to do so.
+These are /not/ loaded automatically. You must use ~load!~ to 
+load them.
 
 #+BEGIN_SRC emacs-lisp
-;; from modules/feature/version-control/config.el
-(load +git)
+;; from modules/lang/web/config.el
+(load! "+html")
+(load! "+css")
+
+;; ...
 #+END_SRC
 
 * Module flags
@@ -153,7 +152,7 @@ Flags can be set for modules from =~/.emacs.d/init.el=. Like so:
 
 Interpreting flags are left entirely to modules, and what flags a module supports should be covered in its README.org. Use ~doom/describe-module~ to jump to a module's documentation.
 
-A module can test for flags with ~(featurep MODULE SUBMODULE &optional FLAG)~ or ~(featurep FLAG)~ (syntactic sugar for the current module).
+A module can test for flags with ~(featurep! MODULE SUBMODULE &optional FLAG)~ or ~(featurep! FLAG)~ (syntactic sugar for the current module).
 
 #+BEGIN_SRC emacs-lisp
 (when (featurep! flag1)
@@ -167,16 +166,14 @@ A module can test for flags with ~(featurep MODULE SUBMODULE &optional FLAG)~ or
 * Appendix
 ** Macros
 + ~(def-package! NAME &rest PLIST)~ :: Configure a package (wrapper around ~use-package~).
-+ ~(def-setting! SETTING &rest ARGS)~ :: Defines a setting other modules can ~set!~.
 + ~(featurep! CATEGORY MODULE &optional FLAG)~ -> boolean :: Tests if a module is loaded. If FLAG is provided, tests if that flag is present for said module.
 + ~(load! NAME)~ :: Loads NAME.el, relative to the current file.
 + ~(package! NAME &key recipe pin)~ :: Declares a package to be installed and where to get it.
 + ~(require! CATEGORY MODULE &optional RELOAD-P)~ :: Activates a module & loads its config.el, if it isn't already loaded.
-+ ~(set! SETTING &rest ARGS)~ :: Safely cross-configure other modules. Use ~M-x doom/describe-setting~ to see what's available.
 
 ** Relevant Commands
 + ~doom/describe-module~ :: Jumps to a module's README.org.
-+ ~doom/describe-setting~ :: Shows a ~:set~ setting's documentation and where it is defined.
++ ~doom/describe-setters~ :: Shows a ~:set~ setting's documentation and where it is defined.
 + ~doom//byte-compile~ :: Byte-compiles all (or some) of your *.el files.
 + ~doom//byte-compile-core~ :: Byte-compiles Doom's core files.
 + ~doom//clean-byte-compiled-files~ :: Deletes all *.elc files.
