@@ -10,11 +10,11 @@
 
 * Overview
 The canonical way to customize Doom is to create a private module for yourself
-in =~/.emacs.d/modules/private=. I suggest tracking it in its own repo, and
-deploying it when you deploy Doom.
+in =~/.doom.d= (or =~/.config/doom=, if it is detected first). I suggest tracking 
+it in its own repo, and deploying it when you deploy Doom.
 
-The private module, =private/default=, is available as a reference and enabled
-by default in =init.example.el=. It provides:
+The =config/default= module is available as a reference and enabled by default in 
+=init.example.el=. It provides:
 
 + A Spacemacs-esque keybinding scheme (with =SPC= as the leader key
   and =SPC m= as the buffer-local leader).
@@ -22,24 +22,10 @@ by default in =init.example.el=. It provides:
 + A library of highly customized snippets for a variety of languages. These
   snippets are also [[https://github.com/hlissner/emacs-snippets][available on github]].
 
-#+begin_quote
-*Do not delete or rename =private/default=.* Doing so will cause merge conflicts
-when updating Doom from upstream.
-#+end_quote
-
 * Anatomy of a private module
 A private module is like any other module. See the [[Modules]] page for details.
 
 * How to
-** Load your private module
-You will see ~:private default~ at the end of the ~doom!~ block in
-=~/.emacs.d/init.el=. Add the name of your private module after ~default~, if
-you'd like to keep the default functionality.
-
-Afterwards, run ~make~ on the command line to refresh any autoloaded files,
-install missing packages and autoremove unneeded packages. Then restart Emacs
-and you're good to go.
-
 ** Reconfigure packages
 If your configuration needs are simple, use ~add-hook!~ and ~after!~ to
 reconfigure packages:
@@ -61,16 +47,12 @@ disable, append/prepend to and/or overwrite Doom's ~def-package!~ blocks. These
 are powered by ~use-package~'s inject-hooks under the hood.
 
 ~def-package-hook!~ must be used /before/ that package is configured by Doom
-(ie. before it's respective ~def-package!~ block is executed). You can do this
-from your private init.el file, which is loaded before any modules are
-configured.
+(ie. before it's respective ~def-package!~ block is executed). A good place for 
+this is your private ~/.doom.d/init.el file, which is loaded before any modules 
+are.
 
 #+BEGIN_SRC emacs-lisp
-;; private/hlissner/init.el (example)
-
-;; To disable a package (tells Doom to ignore def-package! blocks for this
-;; package)
-(def-package-hook! evil-goggles :disable)
+;; ~/.doom.d/init.el (example)
 
 ;; If a :pre-init / :pre-config hook returns nil, it overwrites that package's
 ;; original :init / :config block. Exploit this to overwrite Doom's config.
@@ -88,18 +70,23 @@ configured.
 ;; `def-package-hook' also has :post-init and :post-config hooks
 #+END_SRC
 
+** Disabling a package
+Add the following line to `~/.doom.d/packages.el`:
+
+#+BEGIN_SRC emacs-lisp
+;; ~/.doom.d/packages.el (example)
+
+;; This will also instruct Doom to ignore def-package! blocks for this package
+(package! evil-goggles :disable t)
+#+END_SRC
+
 ** Install my own packages
 Your private module is like any other module. It may possess a packages.el file,
 which -- if loaded last in your ~doom!~ block -- may be used not only to install
 your own packages, but overwrite past ~package!~ declarations.
 
 #+BEGIN_SRC emacs-lisp
-;; private/hlissner/packages.el (example)
-
-;; prevent a package from being installed; pair this with something like
-;; (def-package-hook! evil-goggles :disable) in your private init.el to disable
-;; a package completely.
-(package! evil-goggles :ignore t)
+;; ~/.doom.d/packages.el (example)
 
 ;; Tell doom to get evil from someplace else
 (package! evil :recipe (:fetcher github :repo "hlissner/my-evil-fork"))
@@ -115,18 +102,4 @@ it is a convenience macro that acts as a wrapper around ~define-key~,
 ~global-set-key~, ~local-set-key~ and ~evil-define-key~.
 
 You'll find a comprehensive example of ~map!~'s usage in
-[[https://github.com/hlissner/doom-emacs/blob/develop/modules/private/default/+bindings.el#L1][private/default/+bindings.el]].
-
-** Keep my customizations in version control?
-Your customizations are split between =~/.emacs.d/init.el= and your private
-module. So how do you keep the two version controlled?
-
-Move your ~doom!~ call to your private init.el!
-
-#+BEGIN_SRC emacs-lisp
-;; in ~/.emacs.d/init.el
-(doom! :private my-module)
-
-;; in ~/.emacs.d/modules/private/my-module/init.el
-(doom! ...)
-#+END_SRC
+[[https://github.com/hlissner/doom-emacs/blob/develop/modules/config/default/+bindings.el#L1][config/default/+bindings.el]].
