@@ -7,8 +7,9 @@
   - [[#doom-1][Doom]]
 
 * Install
-To use Doom you need Emacs 25.1+, Doom itself, its plugins and any dependencies
-for modules you want enabled.
+To use Doom you need Emacs 25.3+ (26.1 is recommended), Doom itself cloned to 
+`~/.emacs.d`, its plugins installed, and any further dependencies for modules 
+installed on your system.
 
 ** Emacs
 Doom requires Emacs 25.1 or above. There are many ways to install Emacs,
