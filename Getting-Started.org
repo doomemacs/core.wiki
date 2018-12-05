@@ -8,7 +8,7 @@
 
 * Install
 To use Doom you need Emacs 25.3+ (26.1 is recommended), Doom itself cloned to 
-`~/.emacs.d`, its plugins installed, and any further dependencies for modules 
+~\~/.emacs.d~, its plugins installed, and any further dependencies for modules 
 installed on your system.
 
 ** Emacs
@@ -48,7 +48,7 @@ git clone -b develop https://github.com/hlissner/doom-emacs ~/.emacs.d
 #+END_SRC
 
 *** Post-installation tips
-+ I recommend you add `~/.emacs.d/bin` to your PATH, to make the `~/.emacs.d/bin/doom` 
++ I recommend you add ~\~/.emacs.d/bin~ to your PATH, to make the ~\~/.emacs.d/bin/doom~ 
   utility easier to access.
 + If something goes wrong, run ~doom doctor~ and see if it can tell you what's
   wrong.
