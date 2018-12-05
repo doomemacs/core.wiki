@@ -8,7 +8,7 @@
 
 * Install
 To use Doom you need Emacs 25.3+ (26.1 is recommended), Doom itself cloned to 
-~\~/.emacs.d~, its plugins installed, and any further dependencies for modules 
+=~/.emacs.d=, its plugins installed, and any further dependencies for modules 
 installed on your system.
 
 ** Emacs
@@ -48,14 +48,14 @@ git clone -b develop https://github.com/hlissner/doom-emacs ~/.emacs.d
 #+END_SRC
 
 *** Post-installation tips
-+ I recommend you add ~\~/.emacs.d/bin~ to your PATH, to make the ~\~/.emacs.d/bin/doom~ 
-  utility easier to access.
++ I recommend you add =~/.emacs.d/bin= to your PATH, to make the 
+  =~/.emacs.d/bin/doom= utility easier to access.
 + If something goes wrong, run ~doom doctor~ and see if it can tell you what's
   wrong.
 + GUI Emacs users must install the icon fonts included in the =all-the-icons=
   packages, or you'll see mismatched/odd unicode symbols lying around. Run ~M-x
   all-the-icons-install-fonts~ from inside Emacs to do so.
-+ It is vital that you run ~bin/doom refresh~ on the command line whenever you:
++ It is vital that you run ~doom refresh~ on the command line whenever you:
   + Modify your ~doom!~ block (in =~/.doom.d/init.el=),
   + Modify any module's packages.el file,
   + Modify any module's autoload files,
