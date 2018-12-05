@@ -90,10 +90,14 @@ changes to core Doom files.
 # If you cloned directly from hlissner/doom-emacs
 doom upgrade   # or doom up
 
+# If you prefer to pull manually...
+git pull 
+doom refresh   # or doom re
+
 # If you cloned from a fork of doom-emacs
 git remote add upstream https://github.com/hlissner/doom-emacs
 git pull upstream develop
-doom refresh   # or doom re
+doom refresh
 #+END_SRC
 
 These are the simplest & recommended approaches.
