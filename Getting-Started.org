@@ -26,7 +26,7 @@ depending on your OS:
   #+BEGIN_SRC bash
   brew tap d12frosted/emacs-plus
   brew install emacs-plus
-  brew linkapps emacs-plus
+  ln -s /usr/local/opt/emacs-plus/Emacs.app /Applications/Emacs.app
   #+END_SRC
 
   Alternatively, you can use the =emacs= recipe:
@@ -34,14 +34,7 @@ depending on your OS:
   #+BEGIN_SRC bash
   brew install emacs --with-cocoa --with-gnutls
   #+END_SRC
-
-  #+begin_quote
-  MacOS users should look at the =:tools macos= module, which offers commands
-  for opening files/folders in Finder, or sending them to common MacOS apps,
-  like LaunchBar and/or Transmit.
-  #+end_quote
-+ On Windows, you're on your own. Doom wasn't designed for nor tested on
-  Windows.
++ On Windows: *Doom doesn't officially support Windows,* so your mileage there may vary. [[https://www.reddit.com/r/emacs/comments/6bw35d/doom_an_emacsd_to_espouse_and_surpass_vim_in_any/dhtw32t/][Some have reported success]] using the WSL, however.
 
 Alternatively, [[https://www.gnu.org/software/emacs/manual/html_node/efaq/Installing-Emacs.html][build Emacs from source]].
 
@@ -49,41 +42,27 @@ Alternatively, [[https://www.gnu.org/software/emacs/manual/html_node/efaq/Instal
 The bare minimum you need to get Doom going is:
 
 #+BEGIN_SRC bash
-git clone https://github.com/hlissner/.emacs.d ~/.emacs.d
-cd ~/.emacs.d
-cp init.example.el init.el
-make install
+git clone -b develop https://github.com/hlissner/doom-emacs ~/.emacs.d
+~/.emacs.d/bin/doom quickstart
 #+END_SRC
 
-You can speed up the installation process by commenting out modules you don't
-need in ~init.el~.
-
 *** Post-installation tips
-+ GUI Emacs users will need all-the-icons' icon fonts installed, otherwise
-  you'll end up with mismatched/odd unicode symbols lying around. Do this with
-  ~M-x all-the-icons-install-fonts~.
-+ Run ~make~ whenever you:
-  + Modify the ~doom!~ block in =~/.emacs.d/init.el=.
-  + Modify any module's packages.el file.
-  + Modify any module's autoload files.
-  + Update Doom from upstream.
-+ Update your plugins anytime with ~make update~.
-+ Once your config is how you like it, consider byte-compiling it. This boosts
-  startup times and will make Emacs feel snappier in general:
-
-  #+BEGIN_SRC bash
-  make compile-core # (recommended) only compiles init.el & core files
-  # or
-  make compile      # compiles everything; may take a while
-  #+END_SRC
-
-  Compiling everything yields significantly diminished returns, and may not be
-  worth the time it takes to do, but if you're confident you won't be tweaking
-  your config anytime soon, be my guest!
++ I recommend you add `~/.emacs.d/bin` to your PATH, to make the `~/.emacs.d/bin/doom` 
+  utility easier to access.
++ If something goes wrong, run ~doom doctor~ and see if it can tell you what's
+  wrong.
++ GUI Emacs users must install the icon fonts included in the =all-the-icons=
+  packages, or you'll see mismatched/odd unicode symbols lying around. Run ~M-x
+  all-the-icons-install-fonts~ from inside Emacs to do so.
++ It is vital that you run ~bin/doom refresh~ on the command line whenever you:
+  + Modify your ~doom!~ block (in =~/.doom.d/init.el=),
+  + Modify any module's packages.el file,
+  + Modify any module's autoload files,
+  + Or update Doom from upstream.
 
 #+begin_quote
 *IMPORTANT:* Once byte-compiled, changes to your config won't take effect until
-you recompile (~make recompile~) or get rid of byte-compilation entirely (~make
+you recompile (~doom recompile~) or get rid of byte-compilation entirely (~doom
 clean~), then restart Emacs.
 #+end_quote
 
@@ -100,30 +79,21 @@ From time to time you should update Doom and its packages. Doom is constantly
 worked on.
 
 ** Packages
-Run ~make update~ to update your plugins. If you'd like to skip the confirmation
-prompt (e.g. for integration into shell scripts), use ~YES=1 make update~.
+Run ~doom update~ to update your plugins. If you'd like to skip the confirmation
+prompt (e.g. for integration into shell scripts), use the ~-y~ flag: ~doom -y update~.
 
 ** Doom
 Updating Doom from upstream is straight-forward, assuming you haven't made any
-changes to core Doom files. Simply pull from upstream.
+changes to core Doom files.
 
 #+BEGIN_SRC bash
 # If you cloned directly from hlissner/doom-emacs
-git pull origin master
+doom upgrade   # or doom up
 
 # If you cloned from a fork of doom-emacs
 git remote add upstream https://github.com/hlissner/doom-emacs
-git pull upstream master
+git pull upstream develop
+doom refresh   # or doom re
 #+END_SRC
 
-This is the easiest and recommended approach.
-
-Alternatively, you can pull upstream to a separate branch and only cherry-pick
-the commits you want:
-
-#+BEGIN_SRC bash
-git checkout -b upstream master
-git pull https://github.com/hlissner/doom-emacs
-git checkout master
-git cherry-pick [COMMIT-IDS]
-#+END_SRC
+These are the simplest & recommended approaches.
