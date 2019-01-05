@@ -10,7 +10,6 @@
   - [[#im-getting-certificate-validation-failed-or-peculiar-error-messages][I'm getting "certificate validation failed" or "peculiar error" messages]]
 - [[#how-do-i][How do I...?]]
   - [[#remove-vimevil-for-a-more-vanilla-emacs-experience][Remove Vim/Evil for a more vanilla Emacs experience?]]
-  - [[#keep-my-customizations-in-version-control][Keep my customizations in version control?]]
 
 * Common Questions
 ** Does Doom work on Windows?
@@ -214,6 +213,3 @@ byte-compiling).
 
 Unfortunately, since Doom was designed by a vimmer, for vimmers, I've put little
 consideration into a keybinding scheme for vanilla Emacs users.
-
-** Keep my customizations in version control?
-See the [[Customization#keep-my-customizations-in-version-control?][relevant section in the Customization page]].
