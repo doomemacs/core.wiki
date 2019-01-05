@@ -6,7 +6,6 @@
   - [[#reconfigure-packages][Reconfigure packages]]
   - [[#install-my-own-packages][Install my own packages]]
   - [[#customize-my-keybindings][Customize my keybindings]]
-  - [[#keep-my-customizations-in-version-control][Keep my customizations in version control?]]
 
 * Overview
 The canonical way to customize Doom is to create a private module for yourself
