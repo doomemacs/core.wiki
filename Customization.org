@@ -101,4 +101,4 @@ it is a convenience macro that acts as a wrapper around ~define-key~,
 ~global-set-key~, ~local-set-key~ and ~evil-define-key~.
 
 You'll find a comprehensive example of ~map!~'s usage in
-[[https://github.com/hlissner/doom-emacs/blob/develop/modules/config/default/+bindings.el#L1][config/default/+bindings.el]].
+[[https://github.com/hlissner/doom-emacs/blob/develop/modules/config/default/+evil-bindings.el][config/default/+evil-bindings.el]].
