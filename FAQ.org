@@ -25,8 +25,9 @@ To paraphrase a [[https://www.reddit.com/r/emacs/comments/6pa0oq/quickstart_tuto
 
 + *Doom is lighter than Spacemacs.* Doom starts up faster and is snappier, but
   Spacemacs has more features.
-+ *Doom is a thinner than Spacemacs.* There are fewer abstractions between you
-  and vanilla Emacs, and what abstractions do exist are thin by design.
++ *Doom is thinner than Spacemacs.* There are fewer abstractions between you and
+  vanilla Emacs, and what abstractions do exist are thin by design. This means
+  there's less to understand, fewer moving parts, and it's easier to hack.
 + *Doom is much more opinionated than Spacemacs.* Doom is [mostly] the work of
   one developer and it caters to his likely eccentric, vimmy tastes. It's a more
   curated experience at the cost of some flexibility (more to disable, if you
