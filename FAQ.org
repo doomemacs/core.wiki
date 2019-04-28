@@ -23,22 +23,22 @@ include Windows support.
 ** How does Doom compare to Spacemacs?
 To paraphrase a [[https://www.reddit.com/r/emacs/comments/6pa0oq/quickstart_tutorial_for_emacs_newbies_with_doom/dkp1bhd/][reddit answer]] to this question by [[https://github.com/gilbertw1][gilbertw1]]:
 
-+ *Doom is lighter than Spacemacs.* Expect faster startup times and a snappier
-  experience.
-+ *Doom is much more opinionated than Spacemacs.* It is the work of one
-  developer, and it is catered to his eccentric taste. You can expect a more
-  curated experience from Doom at the cost of flexibility.
-+ *Doom is thinner than Spacemacs.* There's less between you and vanilla Emacs,
-  which means less complexity to wrap your head around if you want to modify and
-  customize Doom.
-+ *Doom lacks the sheer manpower available to Spacemacs.* Bugs stick around
-  longer, documentation stays light and development is at the mercy of it's
-  maintainer's schedule.
++ *Doom is lighter than Spacemacs.* Doom starts up faster and is snappier, but
+  Spacemacs has more features.
++ *Doom is a thinner than Spacemacs.* There are fewer abstractions between you
+  and vanilla Emacs, and what abstractions do exist are thin by design.
++ *Doom is much more opinionated than Spacemacs.* Doom is [mostly] the work of
+  one developer and it caters to his likely eccentric, vimmy tastes. It's a more
+  curated experience at the cost of some flexibility (more to disable, if you
+  don't like its defaults).
++ *Doom lacks manpower.* Bugs stick around longer, documentation is light and
+  development is at the mercy of it's maintainer's schedule, health and whims.
 + *Doom is not beginner friendly.* Spacemacs works out of the box. Your mileage
-  may vary with Doom, where bugs may creep in undetected from upstream (or
-  plugins), my workflows may conflict with yours and things I haven't
-  anticipated may go wrong. To get the most out of Doom, you should be
-  comfortable with Emacs Lisp, git and the command line.
+  may vary with Doom; assembly is required! Familiarity with Emacs Lisp, git and
+  the command line will go a long way to ease you into Doom.
++ *Doom manages its packages outside of Emacs.* This way, Emacs doesn't have to
+  think about packages, which is a huge boon to startup speed. However, it means
+  you must restart Emacs for changes to take effect.
 
 ** Why such a complicated package management system?
 1. Scriptability: I live in the command line. I want an externally scriptable
