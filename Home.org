@@ -8,21 +8,6 @@ advice.
 - [[#what-is-doom-emacs][What is Doom Emacs?]]
 - [[#table-of-contents][Table of Contents]]
 
-* What is Doom Emacs?
-Doom is a configuration for GNU Emacs written by a stubborn, shell-dwelling, and
-melodramatic ex-vimmer. Its priorities are performance, aesthetics and hacker
-friendliness.
-
-Its objectives are:
-
-+ *Be fast.* Lazy-load everything, cache everything else. I restart frequently,
-  so startup speed is important to me.
-+ *Be fabulous.* I spend a lot of time in Emacs. The least it could do is be
-  easy on the eyes.
-+ *Be hacker friendly.* Doom is intended for neckbearded lunatics with blue
-  belts in command-line-fu, Elisp and git. If you aren't comfortable using or
-  learning any of these tools, Doom may not be for you.
-
 * Table of Contents
 + [[Getting Started]]. Everything you need to know about getting Emacs and Doom set
   up and running. Includes tips on post-installation maintenance and updating
