@@ -5,9 +5,6 @@
 Welcome to the Doom Emacs wiki! Doom's primary source of documentation and
 advice.
 
-- [[#what-is-doom-emacs][What is Doom Emacs?]]
-- [[#table-of-contents][Table of Contents]]
-
 * Table of Contents
 + [[Getting Started]]. Everything you need to know about getting Emacs and Doom set
   up and running. Includes tips on post-installation maintenance and updating
