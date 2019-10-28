@@ -103,6 +103,9 @@ your own packages, but overwrite past ~package!~ declarations.
 #+BEGIN_SRC emacs-lisp
 ;; ~/.doom.d/packages.el (example)
 
+;; Install anzu from MELPA
+(package! anzu)
+
 ;; Tell doom to get evil from someplace else
 (package! evil :recipe (:host github :repo "hlissner/my-evil-fork"))
 #+END_SRC
