@@ -55,11 +55,13 @@ reconfigure packages:
           ("DEPRECATED" . ,(face-foreground 'font-lock-doc-face)))))
 #+END_SRC
 
-For more flexibility, use the ~use-package-hook!~ macro. It allows you to
-disable, append/prepend to and/or overwrite Doom's ~use-package!~ blocks. These
-are powered by ~use-package~'s inject-hooks under the hood.
+If that isn't enough, there is also the ~use-package-hook!~ macro, which is more flexible, 
+but should only be used as a last resort. This is because, 99% of the time, there is a
+better way to do it. If you've found that 1%, then that should be considered a bug on Doom 
+Emacs' part. 
 
-~use-package-hook!~ must be used /before/ that package is configured by Doom
+`use-package-hook!` allows you to disable, append/prepend to and/or overwrite Doom's 
+~use-package!~ blocks. It must be used /before/ that package is configured by Doom
 (ie. before it's respective ~use-package!~ block is executed). A good place for 
 this is your private ~/.doom.d/init.el file, which is loaded before any modules 
 are.
