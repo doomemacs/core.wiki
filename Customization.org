@@ -95,6 +95,8 @@ Add the following line to `~/.doom.d/packages.el`:
 (package! evil-goggles :disable t)
 #+END_SRC
 
+Don't forget to run `bin/doom refresh` whenever you change your packages.el file!
+
 ** Install my own packages
 Your private module is like any other module. It may possess a packages.el file,
 which -- if loaded last in your ~doom!~ block -- may be used not only to install
@@ -109,6 +111,8 @@ your own packages, but overwrite past ~package!~ declarations.
 ;; Tell doom to get evil from someplace else
 (package! evil :recipe (:host github :repo "hlissner/my-evil-fork"))
 #+END_SRC
+
+Don't forget to run `bin/doom refresh` whenever you change your packages.el file!
 
 #+begin_quote
 For insight into the structure and workings of modules, have a look at [[Modules][the modules page]].
