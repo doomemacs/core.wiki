@@ -26,7 +26,7 @@ A private module is like any other module. See the [[Modules]] page for details.
 
 * How to
 ** Reconfigure packages
-If your configuration needs are simple, use ~add-hook!~ and ~after!~ to
+If your configuration needs are simple, use ~add-hook!~, ~after!~ or ~use-package!~ to
 reconfigure packages:
 
 #+BEGIN_SRC emacs-lisp
@@ -39,14 +39,33 @@ reconfigure packages:
 ;; Takes a major-mode, a quoted hook function or a list of either
 (add-hook! python-mode
   (setq python-shell-interpreter "bpython"))
+
+(use-package! hl-todo
+  ;; if you omit :defer, :hook, :commands, or :after, then the package is
+  ;; loaded immediately. By using :hook here, the `hl-todo` package won't 
+  ;; be loaded until prog-mode-hook is triggered (by activating a major mode
+  ;; derived from it, e.g. python-mode)
+  :hook (prog-mode . hl-todo-mode)
+  :init
+  ;; code here will run immediately
+  :config
+  ;; code here will run after the package is loaded
+  (setq hl-todo-highlight-punctuation ":"
+        hl-todo-keyword-faces
+        `(("TODO"  . ,(face-foreground 'warning))
+          ("FIXME" . ,(face-foreground 'error))
+          ("HACK"  . ,(face-foreground 'font-lock-constant-face))
+          ("REVIEW"  . ,(face-foreground 'font-lock-keyword-face))
+          ("NOTE"  . ,(face-foreground 'success))
+          ("DEPRECATED" . ,(face-foreground 'font-lock-doc-face)))))
 #+END_SRC
 
-For more flexibility, use the ~def-package-hook!~ macro. It allows you to
-disable, append/prepend to and/or overwrite Doom's ~def-package!~ blocks. These
+For more flexibility, use the ~use-package-hook!~ macro. It allows you to
+disable, append/prepend to and/or overwrite Doom's ~use-package!~ blocks. These
 are powered by ~use-package~'s inject-hooks under the hood.
 
-~def-package-hook!~ must be used /before/ that package is configured by Doom
-(ie. before it's respective ~def-package!~ block is executed). A good place for 
+~use-package-hook!~ must be used /before/ that package is configured by Doom
+(ie. before it's respective ~use-package!~ block is executed). A good place for 
 this is your private ~/.doom.d/init.el file, which is loaded before any modules 
 are.
 
@@ -55,13 +74,13 @@ are.
 
 ;; If a :pre-init / :pre-config hook returns nil, it overwrites that package's
 ;; original :init / :config block. Exploit this to overwrite Doom's config.
-(def-package-hook! doom-themes
+(use-package-hook! doom-themes
   :pre-config
   (setq doom-neotree-file-icons t)
   nil)
 
 ;; ...otherwise, make sure they always return non-nil!
-(def-package-hook! evil
+(use-package-hook! evil
   :pre-init
   (setq evil-magic nil)
   t)
@@ -88,7 +107,7 @@ your own packages, but overwrite past ~package!~ declarations.
 ;; ~/.doom.d/packages.el (example)
 
 ;; Tell doom to get evil from someplace else
-(package! evil :recipe (:fetcher github :repo "hlissner/my-evil-fork"))
+(package! evil :recipe (:host github :repo "hlissner/my-evil-fork"))
 #+END_SRC
 
 #+begin_quote
