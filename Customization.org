@@ -13,13 +13,8 @@ in =~/.doom.d= (or =~/.config/doom=, if it is detected first). I suggest trackin
 it in its own repo, and deploying it when you deploy Doom.
 
 The =config/default= module is available as a reference and enabled by default in 
-=init.example.el=. It provides:
-
-+ A Spacemacs-esque keybinding scheme (with =SPC= as the leader key
-  and =SPC m= as the buffer-local leader).
-+ A list of extra ex commands for evil-mode.
-+ A library of highly customized snippets for a variety of languages. These
-  snippets are also [[https://github.com/hlissner/emacs-snippets][available on github]].
+=init.example.el=. It provides a Spacemacs-esque keybinding scheme (with =SPC= as 
+the leader key and =SPC m= as the buffer-local leader).
 
 * Anatomy of a private module
 A private module is like any other module. See the [[Modules]] page for details.
