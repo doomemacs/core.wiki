@@ -12,7 +12,5 @@ advice.
 + [[Modules]]. Learn how modules are structured and the conventions involved.
 + [[Customization]]. A guide to customizing Doom for your own purposes and
   minimizing friction when updating Doom.
-+ [[Tips & Tricks]]. Offers insight into making the most of Doom, including a tour
-  of my workflows, keybinding scheme, and day-to-day tricks.
 + [[https://github.com/hlissner/doom-emacs/blob/develop/docs/faq.org][Frequently asked questions]]. Answers for common questions about Doom or Emacs
   in general.
