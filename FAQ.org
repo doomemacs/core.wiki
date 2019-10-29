@@ -1,1 +1,0 @@
-The FAQ has been moved to [[https://github.com/hlissner/doom-emacs/blob/develop/docs/faq.org][docs/faq.org]].
