@@ -1,16 +1,1 @@
-#+BEGIN_QUOTE
-*Warning:* if you are on the ~develop~ branch the wiki is outdated.
-#+END_QUOTE
-
-Welcome to the Doom Emacs wiki! Doom's primary source of documentation and
-advice.
-
-* Table of Contents
-+ [[Getting Started]]. Everything you need to know about getting Emacs and Doom set
-  up and running. Includes tips on post-installation maintenance and updating
-  Doom later down the line.
-+ [[Modules]]. Learn how modules are structured and the conventions involved.
-+ [[Customization]]. A guide to customizing Doom for your own purposes and
-  minimizing friction when updating Doom.
-+ [[https://github.com/hlissner/doom-emacs/blob/develop/docs/faq.org][Frequently asked questions]]. Answers for common questions about Doom or Emacs
-  in general.
+Doom's documentation was moved to [[https://github.com/hlissner/doom-emacs/blob/develop/docs/index.org][docs/index.org]]
